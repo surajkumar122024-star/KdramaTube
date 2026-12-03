@@ -8,6 +8,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: "/",
       disallow: ["/api/", "/admin/"],
     },
-    sitemap: "https://kdramatube.vercel.app/sitemap.xml",
+    sitemap: "https://kdramastube.vercel.app/sitemap.xml",
   };
 }
