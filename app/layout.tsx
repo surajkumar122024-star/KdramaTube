@@ -19,7 +19,7 @@ const fraunces = Fraunces({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://kdramatube.vercel.app"),
+  metadataBase: new URL("https://kdramastube.vercel.app"),
   title: {
     default: "DramaVerse — Korean, Chinese & Turkish Dramas",
     template: "%s | DramaVerse",
