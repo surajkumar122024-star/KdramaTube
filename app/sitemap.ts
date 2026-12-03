@@ -11,7 +11,7 @@ const categoryPages = [
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://kdramatube.vercel.app";
+  const baseUrl = "https://kdramastube.vercel.app";
 
   const staticRoutes = ["", "/about", "/contact", "/privacy-policy", "/terms", "/quiz"].map(
     (route) => ({
