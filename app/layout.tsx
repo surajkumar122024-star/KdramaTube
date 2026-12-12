@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Fraunces, Work_Sans } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import Header from "@/components/Header";
