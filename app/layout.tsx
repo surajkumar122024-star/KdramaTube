@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { Fraunces, Work_Sans } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
@@ -61,6 +60,18 @@ export default function RootLayout({
       <body className="bg-[var(--color-bg)] text-[var(--color-text)] antialiased min-h-screen">
         <Header />
         <main className="pt-16">{children}</main>
+                <Script
+          src="https://www.googletagmanager.com/gtag/js?id=G-84LDHM91NL"
+          strategy="afterInteractive"
+        />
+        <Script id="ga4" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-84LDHM91NL');
+          `}
+        </Script>
         <Footer />
       </body>
     </html>
