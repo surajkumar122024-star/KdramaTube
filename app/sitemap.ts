@@ -2,6 +2,7 @@
 import type { MetadataRoute } from "next";
 import { getAllDramas } from "@/lib/dramas";
 import { upcomingDramas } from "@/data/upcoming";
+import { episodeReviews } from "@/lib/episodeReviews";
 
 const categoryPages = [
   "korean-dramas",
@@ -52,5 +53,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.5,
   }));
 
-  return [...staticRoutes, topDramasRoute, ...categoryRoutes, ...dramaRoutes, ...upcomingRoutes];
+  const episodeRoutes = Object.keys(episodeReviews).map((key) => {
+    const [slug, number] = key.split("/");
+    return {
+      url: `${baseUrl}/drama/${slug}/episode/${number}`,
+      lastModified: new Date(),
+      changeFrequency: "weekly" as const,
+      priority: 0.6,
+    };
+  });
+
+  return [...staticRoutes, topDramasRoute, ...categoryRoutes, ...dramaRoutes, ...upcomingRoutes, ...episodeRoutes];
 }
