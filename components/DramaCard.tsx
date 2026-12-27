@@ -16,7 +16,7 @@ export default function DramaCard({ drama }: DramaCardProps) {
   const accent = originAccent[drama.category] ?? "var(--color-muted)";
 
   return (
-    <div className="relative group">
+    <div className="relative group transition-transform duration-300 hover:-translate-y-1 motion-reduce:transform-none">
       <SaveButton slug={drama.slug} className="absolute top-2 right-2 z-10" />
       <Link
         href={`/drama/${drama.slug}`}

@@ -1,34 +1,59 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useMemo, useRef } from "react";
 import { useSearchParams } from "next/navigation";
-import { searchDramas } from "@/lib/dramas";
+import { searchDramas, getAllDramas } from "@/lib/dramas";
 import { Drama } from "@/types/drama";
 import DramaGrid from "@/components/DramaGrid";
 
 export default function SearchPageContent() {
   const searchParams = useSearchParams();
-  const initialQuery = searchParams.get("q") ?? "";
 
-  const [query, setQuery] = useState(initialQuery);
-  const [results, setResults] = useState<Drama[]>([]);
+  const [query, setQuery] = useState(searchParams.get("q") ?? "");
+  const [category, setCategory] = useState("");
+  const [genre, setGenre] = useState(searchParams.get("genre") ?? "");
+  const [year, setYear] = useState("");
+  const [sort, setSort] = useState("rating");
   const inputRef = useRef<HTMLInputElement>(null);
 
-  // Run search whenever query changes
+  const genres = useMemo(() => [...new Set(getAllDramas().flatMap((d) => d.genre))].sort(), []);
+  const years = useMemo(() => [...new Set(getAllDramas().map((d) => d.year))].sort((a, b) => b - a), []);
+
+  const results: Drama[] = useMemo(
+    () =>
+      searchDramas(query.trim())
+        .filter((d) => !category || d.category === category)
+        .filter((d) => !genre || d.genre.includes(genre))
+        .filter((d) => !year || d.year === Number(year))
+        .sort((a, b) =>
+          sort === "title" ? a.title.localeCompare(b.title) : sort === "newest" ? b.year - a.year : b.rating - a.rating
+        ),
+    [query, category, genre, year, sort]
+  );
+
+  // Update URL without navigation
   useEffect(() => {
-    const trimmed = query.trim();
-    setResults(searchDramas(trimmed));
-    // Update URL without navigation
-    const url = trimmed ? `/search?q=${encodeURIComponent(trimmed)}` : "/search";
-    window.history.replaceState({}, "", url);
-  }, [query]);
+    const params = new URLSearchParams();
+    if (query.trim()) params.set("q", query.trim());
+    if (genre) params.set("genre", genre);
+    window.history.replaceState({}, "", params.size ? `/search?${params}` : "/search");
+  }, [query, genre]);
+
+  const clearAll = () => {
+    setQuery("");
+    setCategory("");
+    setGenre("");
+    setYear("");
+    setSort("rating");
+  };
+
+  const selectClass =
+    "w-full min-w-0 rounded-xl bg-[var(--color-surface)] border border-[var(--color-border)] text-[var(--color-text)] text-sm px-3 py-2.5";
 
   // Auto-focus the input
   useEffect(() => {
     inputRef.current?.focus();
   }, []);
-
-  const hasQuery = query.trim().length > 0;
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
@@ -62,6 +87,7 @@ export default function SearchPageContent() {
           ref={inputRef}
           id="search-page-input"
           type="search"
+          list="drama-titles"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Search dramas, genres, countries, actors…"
@@ -80,35 +106,44 @@ export default function SearchPageContent() {
         )}
       </div>
 
-      {/* Results header */}
-      {hasQuery && (
-        <div className="flex items-center gap-3 mb-5">
-          <h2 className="text-[var(--color-text)] font-bold text-lg flex items-center gap-3">
-            <span className="w-1 h-5 rounded-full bg-[var(--color-accent)] block" aria-hidden="true" />
-            Results for &quot;{query.trim()}&quot;
-            <span className="text-[var(--color-muted)] text-sm font-normal">({results.length})</span>
-          </h2>
-        </div>
-      )}
+      <datalist id="drama-titles">
+        {getAllDramas().map((d) => (
+          <option key={d.slug} value={d.title} />
+        ))}
+      </datalist>
 
-      {!hasQuery && (
-        <div className="flex flex-col items-center justify-center py-20 text-center">
-          <div className="w-16 h-16 rounded-full bg-[var(--color-surface)] flex items-center justify-center mb-4 text-3xl">
-            🔍
-          </div>
-          <p className="text-[var(--color-muted)] text-lg font-medium">Start typing to search</p>
-          <p className="text-[var(--color-muted)] text-sm mt-1">
-            Search across titles, genres, countries, and actors.
-          </p>
-        </div>
-      )}
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4 max-w-3xl">
+        <select aria-label="Country" value={category} onChange={(e) => setCategory(e.target.value)} className={selectClass}>
+          <option value="">All countries</option>
+          <option value="Korean">Korean</option>
+          <option value="Chinese">Chinese</option>
+          <option value="Turkish">Turkish</option>
+        </select>
+        <select aria-label="Genre" value={genre} onChange={(e) => setGenre(e.target.value)} className={selectClass}>
+          <option value="">All genres</option>
+          {genres.map((g) => (
+            <option key={g} value={g}>{g}</option>
+          ))}
+        </select>
+        <select aria-label="Release year" value={year} onChange={(e) => setYear(e.target.value)} className={selectClass}>
+          <option value="">All years</option>
+          {years.map((y) => (
+            <option key={y} value={y}>{y}</option>
+          ))}
+        </select>
+        <select aria-label="Sort by" value={sort} onChange={(e) => setSort(e.target.value)} className={selectClass}>
+          <option value="rating">Top rated</option>
+          <option value="newest">Newest first</option>
+          <option value="title">Title A–Z</option>
+        </select>
+      </div>
 
-      {hasQuery && (
-        <DramaGrid
-          dramas={results}
-          emptyMessage={`No dramas found for "${query.trim()}".`}
-        />
-      )}
+      <div className="flex items-center justify-between gap-3 mb-5">
+        <p className="text-sm text-[var(--color-muted)]" aria-live="polite">{results.length} dramas found</p>
+        <button onClick={clearAll} className="text-sm text-[var(--color-accent)] underline">Clear filters</button>
+      </div>
+
+      <DramaGrid dramas={results} emptyMessage="No dramas match these filters." />
     </div>
   );
 }

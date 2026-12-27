@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { getAllDramas, getFeaturedDrama } from "@/lib/dramas";
 import { Drama } from "@/types/drama";
 import { upcomingDramas } from "@/data/upcoming";
@@ -55,6 +56,21 @@ export default function HomePageContent() {
           )}
         </div>
       </div>
+
+      {/* Genre shortcuts */}
+      <nav aria-label="Browse by genre" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 flex flex-wrap gap-2">
+        {["Romance", "Comedy", "Thriller", "Mystery", "Action", "Historical", "Fantasy", "School", "Medical", "Crime"]
+          .filter((g) => allDramas.some((d) => d.genre.includes(g)))
+          .map((g) => (
+            <Link
+              key={g}
+              href={`/search?genre=${encodeURIComponent(g)}`}
+              className="px-4 py-2 rounded-full text-sm border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-text)] hover:border-[var(--color-accent)] hover:text-[var(--color-accent)] transition-colors"
+            >
+              {g}
+            </Link>
+          ))}
+      </nav>
 
       {/* Trending row */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">

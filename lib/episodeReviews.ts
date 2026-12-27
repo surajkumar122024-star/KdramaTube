@@ -60,4 +60,38 @@ export const episodeReviews: Record<string, EpisodeReview> = {
       },
     ],
   },
+  "crash-landing-on-you/2": {
+    title: "Crash Landing on You Episode 2 Summary & Review: Hiding in Plain Sight",
+    intro: "Episode 2 moves the story into Jeong-hyeok's home, where a reluctant host and an unexpected guest have to work out whether they can trust each other. Spoilers follow.",
+    sections: [
+      { heading: "An uneasy arrangement", text: "Jeong-hyeok takes Se-ri in, though he suspects she may be a spy. She insists she ended up there by accident. The soldiers of his unit become part of the secret and start thinking about how to get her home." },
+      { heading: "Trouble from outside", text: "Jeong-hyeok travels to Pyongyang to look into the deaths of the grave robbers, leaving Se-ri exposed. A blackout and a surprise inspection of the house turn a quiet night into a crisis." },
+      { heading: "The cliffhanger", text: "Cho Cheol-gang's men find Se-ri hiding in the kimchi cellar. With a gun pointed at her, Jeong-hyeok steps in and declares that she is his fiancée." },
+    ],
+    highlights: [
+      { label: "Comedy", text: "The clash between Se-ri's habits and village life gives the episode its lighter moments." },
+      { label: "Stakes", text: "The inspection shows how dangerous the secret is for everyone involved." },
+    ],
+    faqs: [
+      { q: "Where does Se-ri hide during the inspection?", a: "In the kimchi cellar." },
+      { q: "How does Jeong-hyeok protect her?", a: "He says she is his fiancée." },
+    ],
+  },
+  "crash-landing-on-you/3": {
+    title: "Crash Landing on You Episode 3 Summary & Review: The Fiancée Story",
+    intro: "One improvised claim now has to hold up. Episode 3 follows what happens after Jeong-hyeok calls Se-ri his fiancée. Spoilers follow.",
+    sections: [
+      { heading: "Keeping up the act", text: "Se-ri and Jeong-hyeok have to make their invented engagement believable while people around them have doubts. At the same time, he works on a plan to send her back to South Korea." },
+      { heading: "Seo Dan returns", text: "Seo Dan, Jeong-hyeok's actual fiancée, arrives back in Pyongyang, which makes the cover story far more fragile." },
+      { heading: "Cheol-gang keeps watching", text: "Cho Cheol-gang is not satisfied and wants to know more about Jeong-hyeok and the woman in his house." },
+    ],
+    highlights: [
+      { label: "Tension", text: "The false engagement creates both comedy and risk." },
+      { label: "New conflict", text: "Seo Dan's return adds a personal complication to the political danger." },
+    ],
+    faqs: [
+      { q: "Who is Seo Dan?", a: "She is Jeong-hyeok's fiancée." },
+      { q: "What is Jeong-hyeok trying to do?", a: "He is looking for a way to return Se-ri to South Korea." },
+    ],
+  },
 };

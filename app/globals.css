@@ -64,3 +64,13 @@ body {
   outline-offset: 3px;
   border-radius: 6px;
 }
+
+::selection {
+  background: var(--color-accent);
+  color: #1a1310;
+}
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
