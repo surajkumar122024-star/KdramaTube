@@ -22,13 +22,12 @@ export default function ContactPage() {
         <p className="text-[var(--color-text)]">
           <strong className="text-[var(--color-text)]">Email:</strong>{" "}
           <a
-            href="mailto:support@dramaverse.example.com"
+            href="mailto:DramaVerse@gmail.com"
             className="text-[var(--color-accent)] underline hover:text-[var(--color-accent)]"
           >
-            support@dramaverse.example.com
+            DramaVerse@gmail.com
           </a>
         </p>
-        {/* TODO: replace with your real email address */}
       </div>
 
       <h2 className="text-xl font-semibold text-[var(--color-text)] mt-8 mb-3">Response Time</h2>

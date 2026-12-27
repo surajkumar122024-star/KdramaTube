@@ -8,6 +8,10 @@ const footerLinks = [
       { href: "/contact", label: "Contact" },
       { href: "/terms", label: "Terms of Service" },
       { href: "/privacy-policy", label: "Privacy Policy" },
+      { href: "/disclaimer", label: "Disclaimer" },
+      { href: "/cookie-policy", label: "Cookie Policy" },
+      { href: "/copyright", label: "Copyright & DMCA" },
+      { href: "/editorial-policy", label: "Editorial Policy" },
     ],
   },
   {
