@@ -65,10 +65,12 @@ export default function FeaturedCard({ drama }: FeaturedCardProps) {
           <span className="w-1 h-1 rounded-full bg-[var(--color-border)]" />
           <span>{drama.country}</span>
           <span className="w-1 h-1 rounded-full bg-[var(--color-border)]" />
+          {drama.rating > 0 && (
           <span className="flex items-center gap-1">
             <span style={{ color: "var(--color-accent)" }}>★</span>
             {drama.rating}
           </span>
+          )}
         </div>
 
         <p className="text-[var(--color-muted)] text-sm sm:text-base leading-relaxed mb-6 max-w-lg line-clamp-3">

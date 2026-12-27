@@ -17,7 +17,7 @@ export default function PrivacyPolicyPage() {
       <p className="text-[var(--color-text)] mb-4 leading-relaxed">
         This Privacy Policy explains how DramaVerse ("we", "us", "our")
         collects, uses, and protects information when you use our website
-        located at kdramatube.vercel.app (the "Site").
+        located at kdramastube.vercel.app (the "Site").
       </p>
 
       <h2 className="text-xl font-semibold text-[var(--color-text)] mt-8 mb-3">1. Information We Collect</h2>

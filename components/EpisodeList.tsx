@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Episode } from "@/types/drama";
+import { episodeReviews } from "@/lib/episodeReviews";
 
 interface EpisodeListProps {
   episodes: Episode[];
@@ -8,7 +9,11 @@ interface EpisodeListProps {
 }
 
 export default function EpisodeList({ episodes, dramaTitle, dramaSlug }: EpisodeListProps) {
-  if (!episodes || episodes.length === 0) return null;
+  // Sirf wahi episodes dikhao jinka content likha hua hai
+  const available = (episodes ?? [])
+    .map((episode, index) => ({ episode, number: index + 1 }))
+    .filter(({ episode, number }) => episode.summary || episodeReviews[`${dramaSlug}/${number}`]);
+  if (available.length === 0) return null;
 
   return (
     <section aria-labelledby="episodes-heading">
@@ -18,21 +23,21 @@ export default function EpisodeList({ episodes, dramaTitle, dramaSlug }: Episode
       >
         <span className="w-1 h-6 rounded-full bg-[var(--color-accent)] block" aria-hidden="true" />
         Episodes
-        <span className="text-[var(--color-muted)] text-sm font-normal">({episodes.length} episodes)</span>
+        <span className="text-[var(--color-muted)] text-sm font-normal">({available.length} of {episodes.length} available)</span>
       </h2>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
-        {episodes.map((episode, index) => (
+        {available.map(({ episode, number }) => (
           <Link
-            key={index}
-            href={`/drama/${dramaSlug}/episode/${index + 1}`}
-            id={`episode-${index + 1}`}
-            aria-label={`Watch ${episode.title} of ${dramaTitle}`}
+            key={number}
+            href={`/drama/${dramaSlug}/episode/${number}`}
+            id={`episode-${number}`}
+            aria-label={`Read about ${episode.title} of ${dramaTitle}`}
             className="group flex items-center gap-3 px-4 py-3 rounded-xl bg-[var(--color-surface)]/80 border border-[var(--color-border)] hover:border-[var(--color-accent)]/40"
           >
             {/* Episode number bubble */}
             <div className="flex-shrink-0 w-8 h-8 rounded-lg bg-[var(--color-accent)]/15 border border-[var(--color-accent)]/30 flex items-center justify-center text-[var(--color-accent)] text-sm font-bold group-hover:bg-[var(--color-accent)] group-hover:text-[#1a1310] transition-all duration-200">
-              {index + 1}
+              {number}
             </div>
 
             <span className="text-[var(--color-text)] text-sm font-medium group-hover:text-[var(--color-text)] transition-colors flex-1 truncate">

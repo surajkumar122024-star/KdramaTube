@@ -26,7 +26,10 @@ function mergeUnique(base: Drama[], ...extras: Drama[][]): Drama[] {
 }
 
 // Cast the imported JSON to our typed array, then add the extra dramas
-const allDramas: Drama[] = mergeUnique(dramas as Drama[], moreKoreanDramas1);
+// placeholder.jpg repo mein nahi hai, isliye empty rakho taaki fallback dikhe
+const allDramas: Drama[] = mergeUnique(dramas as Drama[], moreKoreanDramas1).map((d) =>
+  d.poster?.includes("placeholder") ? { ...d, poster: "" } : d
+);
 
 /** Return all dramas */
 export function getAllDramas(): Drama[] {

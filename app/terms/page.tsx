@@ -16,7 +16,7 @@ export default function TermsPage() {
 
       <p className="text-[var(--color-text)] mb-4 leading-relaxed">
         Welcome to DramaVerse (&ldquo;we&rdquo;, &ldquo;us&rdquo;, &ldquo;our&rdquo;), available at
-        kdramatube.vercel.app (the &ldquo;Site&rdquo;). By using the Site, you agree to
+        kdramastube.vercel.app (the &ldquo;Site&rdquo;). By using the Site, you agree to
         these Terms of Service. If you do not agree, please do not use the
         Site.
       </p>

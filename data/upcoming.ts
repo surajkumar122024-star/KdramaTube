@@ -4,6 +4,7 @@ export interface UpcomingDrama {
   category: "Korean" | "Chinese" | "Turkish";
   country: string;
   expectedRelease: string;
+  releasedOn?: string;
   platform: string;
   synopsis: string;
   about: string;
@@ -15,6 +16,7 @@ export interface UpcomingDrama {
 export const upcomingDramas: UpcomingDrama[] = [
   {
     id: "made-in-korea-season-2",
+    releasedOn: "9 September 2026",
     trailerUrl: "https://youtu.be/3X6kxBnz3gA?si=7sK_7-8i2MYkhfEx",
     poster: "https://upload.wikimedia.org/wikipedia/en/9/91/Made_in_Korea_%28TV_series%29_title_card.jpg",
     title: "Made in Korea Season 2",
@@ -30,6 +32,7 @@ export const upcomingDramas: UpcomingDrama[] = [
   },
   {
     id: "tantara",
+    releasedOn: "11 December 2026",
     poster: "https://upload.wikimedia.org/wikipedia/commons/5/53/Song_Hye_Kyo_2025_%EC%86%A1%ED%98%9C%EA%B5%90_04.jpg",
     title: "Tantara",
     category: "Korean",
@@ -37,13 +40,14 @@ export const upcomingDramas: UpcomingDrama[] = [
     expectedRelease: "Q4 2026",
     platform: "Netflix",
     synopsis:
-      "Set in the Korean War era of the 1960s, this period drama follows a group of entertainers making their name in the industry. Stars Song Hye-kyo, Gong Yoo, Lee Ha-nee, Kim Seol-hyun, and Cha Seung-won.",
+      "Set in the Korean entertainment industry from the 1960s to the 1980s, this period drama follows a group of entertainers making their name in the industry. Stars Song Hye-kyo, Gong Yoo, Lee Ha-nee, Kim Seol-hyun, and Cha Seung-won.",
     about:
-      "Tantara brings together several of Korean television's biggest names for a sweeping period drama set against the backdrop of the Korean War era of the 1960s. It follows a group of performers building their careers in the entertainment industry amid the chaos and uncertainty of the time — a story about ambition, survival, and the power of performance in wartime. The Netflix original is one of the most star-studded Korean drama casts announced for 2026.",
+      "Tantara brings together several of Korean television's biggest names for a sweeping period drama set against the Korean entertainment industry from the 1960s to the 1980s. It follows a group of performers building their careers in the entertainment industry amid the upheaval of the time — a story about ambition, survival, and the power of performance. The Netflix original is one of the most star-studded Korean drama casts announced for 2026.",
     cast: ["Song Hye-kyo", "Gong Yoo", "Lee Ha-nee", "Kim Seol-hyun", "Cha Seung-won"],
   },
   {
     id: "can-this-love-be-translated",
+    releasedOn: "16 January 2026",
     trailerUrl: "https://youtu.be/tNZG1aLBATY?si=D3IPYgtD865qaVCb",
     poster: "https://upload.wikimedia.org/wikipedia/en/1/1d/Can_This_Love_Be_Translated%3F_Poster.png",
     title: "Can This Love Be Translated?",
@@ -59,6 +63,7 @@ export const upcomingDramas: UpcomingDrama[] = [
   },
   {
     id: "the-remarried-empress",
+    releasedOn: "3 November 2026",
     poster: "https://upload.wikimedia.org/wikipedia/en/0/00/The_Remarried_Empress_poster.jpg",
     title: "The Remarried Empress",
     category: "Korean",
@@ -73,6 +78,7 @@ export const upcomingDramas: UpcomingDrama[] = [
   },
   {
     id: "a-shop-for-killers-season-2",
+    releasedOn: "22 July 2026",
     trailerUrl: "https://youtu.be/HsEtWqNooLU?si=eYv30s67clLwOnrw",
     poster: "https://upload.wikimedia.org/wikipedia/en/7/71/A_Shop_for_Killers_logo.png",
     title: "A Shop for Killers Season 2",

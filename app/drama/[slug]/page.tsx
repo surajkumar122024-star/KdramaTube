@@ -170,11 +170,13 @@ const related = getRelatedDramas(drama);
 
             {/* Stats row */}
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-[var(--color-text)] mb-4">
+              {drama.rating > 0 && (
               <span className="flex items-center gap-1">
                 <span style={{ color: "var(--color-accent)" }}>★</span>
                 <strong className="text-[var(--color-text)]">{drama.rating}</strong>
                 <span className="text-[var(--color-muted)]">/10</span>
               </span>
+              )}
               <span className="text-[var(--color-muted)]">|</span>
               <span>{drama.year}</span>
               <span className="text-[var(--color-muted)]">|</span>
@@ -272,7 +274,7 @@ const related = getRelatedDramas(drama);
               { label: "Country", value: drama.country },
               { label: "Language", value: originalLanguage[drama.category] ?? drama.category },
               { label: "Year", value: drama.year.toString() },
-              { label: "Rating", value: `★ ${drama.rating}/10` },
+              { label: "Rating", value: drama.rating > 0 ? `★ ${drama.rating}/10` : "Not rated yet" },
               { label: "Episodes", value: (drama.episodes?.length ?? drama.episodeCount ?? 0).toString() },
             ].map((item) => (
               <div

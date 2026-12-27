@@ -1,7 +1,7 @@
 // lib/schema.ts
 import type { Drama } from "@/types/drama";
 
-const SITE_URL = "https://kdramatube.vercel.app";
+const SITE_URL = "https://kdramastube.vercel.app";
 
 const languageCode: Record<Drama["category"], string> = {
   Korean: "ko",

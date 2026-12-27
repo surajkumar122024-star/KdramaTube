@@ -24,7 +24,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!drama) return {};
 
   return {
-    title: `${drama.title} — Coming ${drama.expectedRelease}`,
+    title: drama.releasedOn
+      ? `${drama.title} — Released ${drama.releasedOn}`
+      : `${drama.title} — Coming ${drama.expectedRelease}`,
     description: drama.synopsis,
     alternates: { canonical: `/upcoming/${drama.id}` },
     openGraph: {
@@ -85,7 +87,7 @@ export default async function UpcomingDetailPage({ params }: PageProps) {
 
           <div className="flex-1">
             <span className="inline-block bg-[var(--color-accent)] text-[#1a1310] text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full mb-3">
-              Coming {drama.expectedRelease}
+              {drama.releasedOn ? `Released ${drama.releasedOn}` : `Coming ${drama.expectedRelease}`}
             </span>
             <h1 className="font-display text-2xl sm:text-3xl lg:text-4xl font-semibold text-[var(--color-text)] leading-tight mb-3">
               {drama.title}
@@ -157,10 +159,12 @@ export default async function UpcomingDetailPage({ params }: PageProps) {
           </section>
         )}
 
-        <p className="text-xs text-[var(--color-muted)]">
+        {!drama.releasedOn && (
+          <p className="text-xs text-[var(--color-muted)]">
           This title has not been released yet. Release windows, platforms, and cast are based on
           official announcements and may change before launch.
         </p>
+        )}
       </div>
     </div>
   );

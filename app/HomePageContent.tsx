@@ -62,7 +62,7 @@ export default function HomePageContent() {
         <TrendingRow dramas={schoolDramas} title="Popular School Dramas" headingId="school-dramas-heading" />
         <TrendingRow dramas={actionDramas} title="Popular Action Dramas" headingId="action-dramas-heading" />
         <TrendingRow dramas={comedyDramas} title="Popular Comedy Dramas" headingId="comedy-dramas-heading" />
-        <UpcomingRow dramas={upcomingDramas} />
+        <UpcomingRow dramas={upcomingDramas.filter((d) => !d.releasedOn)} />
       </div>
 
       {/* Catalog section — full library, with links to dedicated category pages */}

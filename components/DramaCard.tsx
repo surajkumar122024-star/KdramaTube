@@ -48,10 +48,12 @@ export default function DramaCard({ drama }: DramaCardProps) {
         )}
 
         {/* Rating badge */}
+        {drama.rating > 0 && (
         <div className="absolute top-2 left-2 flex items-center gap-1 bg-black/60 backdrop-blur-sm rounded-full px-2 py-1 text-xs font-bold text-[var(--color-accent)]">
           <span aria-hidden="true">★</span>
           <span>{drama.rating}</span>
         </div>
+        )}
 
         {/* Hover overlay */}
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-3">
