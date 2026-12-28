@@ -1081,7 +1081,12 @@
         "summary": ""
       }
     ],
-    "whereToWatch": [],
+    "whereToWatch": [
+      {
+        "platform": "Netflix",
+        "url": "https://www.netflix.com/search?q=Squid%20Game"
+      }
+    ],
     "whyWatch": "Squid Game needs little introduction — it became Netflix's most-watched series ever by turning children's playground games into a brutal survival competition with real class commentary underneath. It's worth watching simply to understand a genuine global pop-culture moment, on top of being a tightly written thriller in its own right.",
     "trailerUrl": "https://youtu.be/oqxAJKy0ii4?si=e18HfRs66u9kBP_I"
   },
@@ -1659,7 +1664,7 @@
       "School"
     ],
     "featured": false,
-    "episodeCount": 8,
+    "episodeCount": 16,
     "episodes": [
       {
         "title": "Episode 1",
@@ -1692,6 +1697,38 @@
       {
         "title": "Episode 8",
         "summary": ""
+      },
+      {
+        "title": "Episode 9",
+        "summary": ""
+      },
+      {
+        "title": "Episode 10",
+        "summary": ""
+      },
+      {
+        "title": "Episode 11",
+        "summary": ""
+      },
+      {
+        "title": "Episode 12",
+        "summary": ""
+      },
+      {
+        "title": "Episode 13",
+        "summary": ""
+      },
+      {
+        "title": "Episode 14",
+        "summary": ""
+      },
+      {
+        "title": "Episode 15",
+        "summary": ""
+      },
+      {
+        "title": "Episode 16",
+        "summary": ""
       }
     ],
     "cast": [
@@ -1706,7 +1743,12 @@
         "bio": "South Korean actor known for The Good Bad Mother and his rising presence in film and TV."
       }
     ],
-    "whereToWatch": [],
+    "whereToWatch": [
+      {
+        "platform": "Netflix",
+        "url": "https://www.netflix.com/search?q=The%20Glory"
+      }
+    ],
     "whyWatch": "The Glory is worth watching for how uncompromising it is — a meticulously plotted revenge thriller about a woman methodically dismantling the lives of her high school bullies years later. Song Hye-kyo's steely performance and the show's slow-burn tension made it one of Netflix's biggest global hits.",
     "trailerUrl": "https://youtu.be/tqVVrTvrI8U?si=mJC0d9xuXA2hZJ3w"
   },
@@ -2778,7 +2820,13 @@
         "summary": ""
       }
     ],
-    "trailerUrl": "https://youtu.be/Gg2D8zrzlOA?si=8snwB5TGFSLlPu9m"
+    "trailerUrl": "https://youtu.be/Gg2D8zrzlOA?si=8snwB5TGFSLlPu9m",
+    "whereToWatch": [
+      {
+        "platform": "Netflix",
+        "url": "https://www.netflix.com/search?q=Queen%20of%20Tears"
+      }
+    ]
   },
   {
     "id": "dear-x",
@@ -4181,7 +4229,7 @@
     "country": "South Korea",
     "year": 2016,
     "rating": 9,
-    "poster": "https://upload.wikimedia.org/wikipedia/en/c/cf/Signal_Korean_Drama.jpg",
+    "poster": "",
     "description": "A modern-day profiler and a detective from the past communicate through an old walkie-talkie, working together across decades to solve cold cases.",
     "story": "Criminal profiler Park Hae-young discovers an old walkie-talkie that inexplicably lets him communicate with Lee Jae-han, a detective working the same unsolved cases fifteen years earlier. As the two form an uneasy partnership across time, they begin altering the past to solve long-cold murders, only to find that changing history has consequences neither of them fully anticipated.",
     "genre": [
