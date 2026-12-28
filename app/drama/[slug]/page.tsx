@@ -10,6 +10,7 @@ import { Metadata } from "next";
 import Link from "next/link";
 import { getDramaBySlug, getAllDramaSlugs } from "@/lib/dramas";
 import EpisodeList from "@/components/EpisodeList";
+import { dramaGuides } from "@/lib/dramaGuides";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -259,6 +260,14 @@ const related = getRelatedDramas(drama);
             </div>
           </section>
         )}
+
+        {/* Detailed guide */}
+        {dramaGuides[drama.slug]?.map((part) => (
+          <section key={part.heading}>
+            <h2 className="text-xl font-bold text-[var(--color-text)] mb-3">{part.heading}</h2>
+            <p className="text-[var(--color-text)] leading-relaxed text-sm sm:text-base">{part.text}</p>
+          </section>
+        ))}
 
         {/* Quick info panel */}
         <section aria-labelledby="info-heading">
