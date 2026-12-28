@@ -47,7 +47,7 @@ export default function HomePageContent() {
 
           {/* Featured Drama */}
           {featured && (
-            <section aria-labelledby="featured-heading" className="mb-10">
+            <section aria-labelledby="featured-heading" className="mb-0">
               <h2 id="featured-heading" className="sr-only">
                 Featured Drama
               </h2>
