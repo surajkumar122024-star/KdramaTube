@@ -1084,7 +1084,7 @@
     "whereToWatch": [
       {
         "platform": "Netflix",
-        "url": "https://www.netflix.com/search?q=Squid%20Game"
+        "url": "https://www.netflix.com/in/title/81040344"
       }
     ],
     "whyWatch": "Squid Game needs little introduction — it became Netflix's most-watched series ever by turning children's playground games into a brutal survival competition with real class commentary underneath. It's worth watching simply to understand a genuine global pop-culture moment, on top of being a tightly written thriller in its own right.",
@@ -1746,7 +1746,7 @@
     "whereToWatch": [
       {
         "platform": "Netflix",
-        "url": "https://www.netflix.com/search?q=The%20Glory"
+        "url": "https://www.netflix.com/in/title/81519223"
       }
     ],
     "whyWatch": "The Glory is worth watching for how uncompromising it is — a meticulously plotted revenge thriller about a woman methodically dismantling the lives of her high school bullies years later. Song Hye-kyo's steely performance and the show's slow-burn tension made it one of Netflix's biggest global hits.",
@@ -2184,12 +2184,7 @@
       }
     ],
     "featured": false,
-    "whereToWatch": [
-      {
-        "platform": "Netflix",
-        "url": "https://www.netflix.com/search?q=Melo%20Movie"
-      }
-    ],
+    "whereToWatch": [],
     "episodes": [
       {
         "title": "Episode 1",
@@ -2273,12 +2268,7 @@
       }
     ],
     "featured": false,
-    "whereToWatch": [
-      {
-        "platform": "Netflix",
-        "url": "https://www.netflix.com/search?q=Weak%20Hero%20Class%202"
-      }
-    ],
+    "whereToWatch": [],
     "episodes": [
       {
         "title": "Episode 1",
@@ -2358,12 +2348,7 @@
       }
     ],
     "featured": false,
-    "whereToWatch": [
-      {
-        "platform": "Netflix",
-        "url": "https://www.netflix.com/search?q=Yulje%20Medical%20Center"
-      }
-    ],
+    "whereToWatch": [],
     "episodes": [
       {
         "title": "Episode 1",
@@ -2446,12 +2431,7 @@
       }
     ],
     "featured": false,
-    "whereToWatch": [
-      {
-        "platform": "Netflix",
-        "url": "https://www.netflix.com/search?q=Trigger"
-      }
-    ],
+    "whereToWatch": [],
     "episodes": [
       {
         "title": "Episode 1",
@@ -2526,12 +2506,7 @@
       }
     ],
     "featured": false,
-    "whereToWatch": [
-      {
-        "platform": "Netflix",
-        "url": "https://www.netflix.com/search?q=Us%20and%20Them"
-      }
-    ],
+    "whereToWatch": [],
     "episodes": [
       {
         "title": "Episode 1",
@@ -2629,12 +2604,7 @@
         "bio": ""
       }
     ],
-    "whereToWatch": [
-      {
-        "platform": "Netflix",
-        "url": "https://www.netflix.com/search?q=The%20Scandal"
-      }
-    ],
+    "whereToWatch": [],
     "whyWatch": "The Scandal is worth watching for its glossy, high-stakes political-family intrigue, mixing scandal, ambition, and power struggles among Korea's elite. It's a solid pick for viewers who enjoyed the tangled family politics of SKY Castle or The Penthouse.",
     "trailerUrl": "https://youtu.be/FeISX5E1uJc?si=jmpdfD7ysG7a_tjN"
   },
@@ -2824,7 +2794,7 @@
     "whereToWatch": [
       {
         "platform": "Netflix",
-        "url": "https://www.netflix.com/search?q=Queen%20of%20Tears"
+        "url": "https://www.netflix.com/in/title/81707950"
       }
     ]
   },
@@ -10798,7 +10768,12 @@
       }
     ],
     "featured": false,
-    "whereToWatch": [],
+    "whereToWatch": [
+      {
+        "platform": "Netflix",
+        "url": "https://www.netflix.com/in/title/81552562"
+      }
+    ],
     "episodeCount": 21,
     "episodes": [
       {
