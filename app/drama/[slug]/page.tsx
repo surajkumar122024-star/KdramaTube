@@ -10,6 +10,7 @@ import { Metadata } from "next";
 import Link from "next/link";
 import { getDramaBySlug, getAllDramaSlugs } from "@/lib/dramas";
 import EpisodeList from "@/components/EpisodeList";
+import BingeCalculator from "@/components/BingeCalculator";
 import { dramaGuides } from "@/lib/dramaGuides";
 
 interface PageProps {
@@ -268,6 +269,8 @@ const related = getRelatedDramas(drama);
             <p className="text-[var(--color-text)] leading-relaxed text-sm sm:text-base">{part.text}</p>
           </section>
         ))}
+
+        {!!drama.episodeCount && <BingeCalculator key={drama.slug} episodes={drama.episodeCount} />}
 
         {/* Quick info panel */}
         <section aria-labelledby="info-heading">
