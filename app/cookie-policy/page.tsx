@@ -16,7 +16,7 @@ export default function Page() {
       </p>
       <h2 className="text-xl font-semibold mt-8 mb-3">Watchlist</h2>
       <p className="mb-4 leading-relaxed">
-        Your watchlist is saved in your browser&apos;s local storage. We do not receive it on a server of ours. Clearing your browser data removes it.
+        Your watchlist and episode progress are saved in your browser&apos;s local storage. We do not receive them on a server of ours. Clearing your browser data removes them.
       </p>
       <h2 className="text-xl font-semibold mt-8 mb-3">Analytics</h2>
       <p className="mb-4 leading-relaxed">

@@ -11,6 +11,7 @@ import Link from "next/link";
 import { getDramaBySlug, getAllDramaSlugs } from "@/lib/dramas";
 import EpisodeList from "@/components/EpisodeList";
 import BingeCalculator from "@/components/BingeCalculator";
+import WatchTracker from "@/components/WatchTracker";
 import { dramaGuides } from "@/lib/dramaGuides";
 
 interface PageProps {
@@ -271,6 +272,8 @@ const related = getRelatedDramas(drama);
         ))}
 
         {!!drama.episodeCount && <BingeCalculator key={drama.slug} episodes={drama.episodeCount} />}
+
+        {!!drama.episodeCount && <WatchTracker key={`t-${drama.slug}`} slug={drama.slug} episodes={drama.episodeCount} />}
 
         {/* Quick info panel */}
         <section aria-labelledby="info-heading">
