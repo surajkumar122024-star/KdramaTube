@@ -11,6 +11,7 @@ const navLinks = [
   { label: "Chinese", href: "/chinese-dramas" },
   { label: "Turkish", href: "/turkish-dramas" },
   { label: "All dramas", href: "/all-dramas" },
+  { label: "Tonight", href: "/tonight" },
   { label: "Quiz", href: "/quiz" },
 ];
 
